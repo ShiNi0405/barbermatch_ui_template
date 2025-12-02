@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "a8df28fa-71d1-4a58-bb0b-d875e11ccbcb"
+      }
+    },
+    "android": {
+      "package": "com.shini0405.barbermatchuitemplate"
+    },
+    "ios": {
+      "bundleIdentifier": "com.shini0405.barbermatchuitemplate",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}

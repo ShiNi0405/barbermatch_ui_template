@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, FlatList } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, FlatList, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { BarberCard } from '@/components/BarberCard';
 import { mockBarbers } from '@/data/mockData';
@@ -77,7 +77,7 @@ export default function DiscoverScreen() {
               {filteredBarbers.length} barber{filteredBarbers.length !== 1 ? 's' : ''} found
             </Text>
           </View>
-          
+
           <FlatList
             data={filteredBarbers}
             renderItem={renderBarber}
