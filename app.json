@@ -1,17 +1,46 @@
 {
   "expo": {
-    "extra": {
-      "eas": {
-        "projectId": "a8df28fa-71d1-4a58-bb0b-d875e11ccbcb"
-      }
-    },
-    "android": {
-      "package": "com.shini0405.barbermatchuitemplate"
+    "name": "BarberMatch",
+    "slug": "barbermatch-ui-template",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "myapp",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
     },
     "ios": {
+      "supportsTablet": true,
       "bundleIdentifier": "com.shini0405.barbermatchuitemplate",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.shini0405.barbermatchuitemplate",
+      "versionCode": 1
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "a8df28fa-71d1-4a58-bb0b-d875e11ccbcb"
       }
     }
   }
