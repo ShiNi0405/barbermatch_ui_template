@@ -1,0 +1,60 @@
+Running 17 checks on your project...
+Unexpected error while running 'Check for issues with Metro config' check:
+Error: Cannot find module 'lodash.throttle'
+Require stack:
+- C:\barbermatch_ui_template\node_modules\metro-core\src\Terminal.js
+- C:\barbermatch_ui_template\node_modules\metro-core\src\index.js
+- C:\barbermatch_ui_template\node_modules\metro-cache\src\Cache.js
+- C:\barbermatch_ui_template\node_modules\metro-cache\src\index.js
+- C:\barbermatch_ui_template\node_modules\metro-config\src\defaults\index.js
+- C:\barbermatch_ui_template\node_modules\metro-config\src\index.flow.js
+- C:\barbermatch_ui_template\node_modules\metro-config\src\index.js
+- C:\Users\shini\AppData\Local\npm-cache\_npx\c15e4b19a90d9797\node_modules\expo-doctor\build\index.js
+13/17 checks passed. 4 checks failed. Possible issues detected:
+Use the --verbose flag to see more details about passed checks.
+
+✖ Check for issues with Metro config
+✖ Check that required peer dependencies are installed
+Missing peer dependency: react-native-worklets
+Required by: react-native-reanimated
+Advice:
+Install missing required peer dependency with "npx expo install react-native-worklets"
+Your app may crash outside of Expo Go without this dependency. Native module peer dependencies must be installed directly.
+
+✖ Check that no duplicate dependencies are installed
+The package "expo-modules-autolinking" is out-of-date and isn't available to check dependency conflicts.
+Advice:
+Reinstall your dependencies and check that they're not in a corrupted state.
+
+✖ Check that packages match versions required by installed Expo SDK
+node:internal/modules/cjs/loader:1368
+  throw err;
+  ^
+
+Error: Cannot find module 'getenv'
+Require stack:
+- C:\barbermatch_ui_template\node_modules\expo\node_modules\@expo\cli\build\bin\cli
+- C:\barbermatch_ui_template\node_modules\expo\bin\cli
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+    at Function._load (node:internal/modules/cjs/loader:1175:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1445:12)
+    at require (node:internal/modules/helpers:135:16)
+    at _getenv (C:\barbermatch_ui_template\node_modules\expo\node_modules\@expo\cli\build\bin\cli:28:18)
+    at Object.<anonymous> (C:\barbermatch_ui_template\node_modules\expo\node_modules\@expo\cli\build\bin\cli:81:9) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\barbermatch_ui_template\\node_modules\\expo\\node_modules\\@expo\\cli\\build\\bin\\cli',
+    'C:\\barbermatch_ui_template\\node_modules\\expo\\bin\\cli'
+  ]
+}
+
+Node.js v22.18.0
+Advice:
+Use 'npx expo install --check' to review and upgrade your dependencies.
+To ignore specific packages, add them to "expo.install.exclude" in package.json. Learn more: https://expo.fyi/dependency-validation
+
+4 checks failed, indicating possible issues with the project.
