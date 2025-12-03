@@ -8,8 +8,12 @@ import {
   SafeAreaView,
   KeyboardAvoidingView,
   Platform,
+  Alert,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { signIn, signUp } from '../services/authService';
+import { getUserProfile } from '../api/userApi';
+import { checkBarberProfileExists } from '../api/barberApi';
 
 export default function AuthScreen() {
   const [isLogin, setIsLogin] = useState(true);
@@ -17,26 +21,73 @@ export default function AuthScreen() {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
-  
+
   const router = useRouter();
 
   const handleAuth = async () => {
     if (!email || !password || (!isLogin && !name)) {
+      Alert.alert('Error', 'Please fill in all fields');
       return;
     }
 
     setLoading(true);
-    
-    // Simulate API call
-    setTimeout(() => {
+
+    try {
+      if (isLogin) {
+        // --- LOGIN FLOW ---
+        const { data, error } = await signIn(email, password);
+
+        if (error) throw error;
+
+        // Check User Profile & Redirect
+        if (data.user) {
+          const profile = await getUserProfile(data.user.id);
+
+          if (profile) {
+            if (profile.role === 'customer') {
+              router.replace('/(customer)');
+            } else if (profile.role === 'barber') {
+              const hasBarberProfile = await checkBarberProfileExists(data.user.id);
+              if (hasBarberProfile) {
+                router.replace('/(barber)');
+              } else {
+                // New barber needing onboarding
+                router.replace('/(barber)'); // TODO: Redirect to onboarding
+              }
+            } else {
+              router.replace('/role-selection'); // Fallback
+            }
+          } else {
+            // Logged in but no profile (e.g. interrupted signup)
+            router.replace('/role-selection');
+          }
+        }
+
+      } else {
+        // --- SIGN UP FLOW ---
+        const { data, error } = await signUp(email, password, name);
+
+        if (error) throw error;
+
+        if (data.user) {
+          // Pass the name to the next screen via query params or context if needed
+          // For now, we'll just redirect to role selection
+          router.replace({
+            pathname: '/role-selection',
+            params: { name: name } // Pass name to role selection
+          });
+        }
+      }
+    } catch (error: any) {
+      Alert.alert('Authentication Failed', error.message);
+    } finally {
       setLoading(false);
-      router.replace('/role-selection');
-    }, 1500);
+    }
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      <KeyboardAvoidingView 
+      <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardView}
       >
@@ -47,8 +98,8 @@ export default function AuthScreen() {
               {isLogin ? 'Welcome Back' : 'Create Account'}
             </Text>
             <Text style={styles.subtitle}>
-              {isLogin 
-                ? 'Sign in to your BarberMatch account' 
+              {isLogin
+                ? 'Sign in to your BarberMatch account'
                 : 'Join thousands of barbers and customers'
               }
             </Text>
@@ -98,7 +149,7 @@ export default function AuthScreen() {
             <TouchableOpacity
               style={[styles.authButton, loading && styles.authButtonDisabled]}
               onPress={handleAuth}
-              disabled={loading || !email || !password || (!isLogin && !name)}
+              disabled={loading}
             >
               <Text style={styles.authButtonText}>
                 {loading ? 'Please wait...' : (isLogin ? 'Sign In' : 'Create Account')}
@@ -110,20 +161,12 @@ export default function AuthScreen() {
               onPress={() => setIsLogin(!isLogin)}
             >
               <Text style={styles.switchButtonText}>
-                {isLogin 
-                  ? "Don't have an account? Sign up" 
+                {isLogin
+                  ? "Don't have an account? Sign up"
                   : 'Already have an account? Sign in'
                 }
               </Text>
             </TouchableOpacity>
-          </View>
-
-          {/* Demo Info */}
-          <View style={styles.demoInfo}>
-            <Text style={styles.demoTitle}>Demo Mode</Text>
-            <Text style={styles.demoText}>
-              This is a UI template. Use any email/password to continue.
-            </Text>
           </View>
         </View>
       </KeyboardAvoidingView>
@@ -208,24 +251,5 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: 'Inter-Regular',
     color: '#3B82F6',
-  },
-  demoInfo: {
-    backgroundColor: '#EFF6FF',
-    borderRadius: 12,
-    padding: 16,
-    alignItems: 'center',
-  },
-  demoTitle: {
-    fontSize: 14,
-    fontFamily: 'Inter-SemiBold',
-    color: '#3B82F6',
-    marginBottom: 4,
-  },
-  demoText: {
-    fontSize: 12,
-    fontFamily: 'Inter-Regular',
-    color: '#3B82F6',
-    textAlign: 'center',
-    lineHeight: 16,
   },
 });

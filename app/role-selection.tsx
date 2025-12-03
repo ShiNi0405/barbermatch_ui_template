@@ -1,28 +1,64 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
+import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Scissors, User } from 'lucide-react-native';
+import { getCurrentUserSession } from '../services/authService';
+import { createUserProfile } from '../api/userApi';
 
 export default function RoleSelectionScreen() {
   const [selectedRole, setSelectedRole] = useState<'customer' | 'barber' | null>(null);
   const [loading, setLoading] = useState(false);
-  
+
   const router = useRouter();
+  const params = useLocalSearchParams();
+  const passedName = params.name as string;
 
   const handleRoleSelection = async () => {
     if (!selectedRole) return;
 
     setLoading(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setLoading(false);
-      if (selectedRole === 'customer') {
-        router.replace('/(customer)/(tabs)');
-      } else {
-        router.replace('/(barber)/(tabs)');
+
+    try {
+      // 1. Get Current User
+      const { user } = await getCurrentUserSession();
+
+      if (!user) {
+        throw new Error('No authenticated user found. Please sign in again.');
       }
-    }, 1000);
+
+      // 2. Determine Name (from params, metadata, or email)
+      const nameToSave = passedName || user.user_metadata?.full_name || user.email?.split('@')[0] || 'User';
+
+      // 3. Insert into public.users
+      const { error: insertError } = await createUserProfile({
+        id: user.id,
+        email: user.email!,
+        role: selectedRole,
+        name: nameToSave
+      });
+
+      if (insertError) {
+        // Handle duplicate key error (if user already exists)
+        if (insertError.code === '23505') { // Unique violation
+          console.log("User profile already exists, proceeding...");
+        } else {
+          throw insertError;
+        }
+      }
+
+      // 4. Redirect
+      if (selectedRole === 'customer') {
+        router.replace('/(customer)');
+      } else {
+        router.replace('/(barber)');
+      }
+
+    } catch (error: any) {
+      console.error('Role selection error:', error);
+      Alert.alert('Error', 'Failed to save role: ' + error.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

@@ -7,14 +7,26 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  Alert,
 } from 'react-native';
+import { useRouter } from 'expo-router';
 import { User, Settings, Bell, HelpCircle, LogOut } from 'lucide-react-native';
 import { mockUserProfile } from '@/data/mockData';
+import { supabase } from '@/lib/supabase';
 
 export default function CustomerSettingsScreen() {
-  const handleSignOut = () => {
-    // Mock sign out functionality
-    console.log('Sign out pressed');
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    console.log("button sign out is pressed");
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      router.replace('/auth');
+    } catch (error: any) {
+      console.error('Error signing out:', error.message);
+      Alert.alert('Error', 'Failed to sign out. Please try again.');
+    }
   };
 
   const handleEditProfile = () => {
@@ -40,7 +52,7 @@ export default function CustomerSettingsScreen() {
         {/* Settings Options */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Account</Text>
-          
+
           <TouchableOpacity style={styles.settingItem}>
             <User size={20} color="#6B7280" />
             <Text style={styles.settingText}>Personal Information</Text>
@@ -62,7 +74,7 @@ export default function CustomerSettingsScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Support</Text>
-          
+
           <TouchableOpacity style={styles.settingItem}>
             <HelpCircle size={20} color="#6B7280" />
             <Text style={styles.settingText}>Help & Support</Text>

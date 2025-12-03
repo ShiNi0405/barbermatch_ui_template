@@ -7,11 +7,28 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  Alert,
 } from 'react-native';
-import { User, Settings, Camera, MapPin, Phone, Edit } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
+import { User, Settings, Camera, MapPin, Phone, Edit, LogOut } from 'lucide-react-native';
 import { mockBarberProfile } from '@/data/mockData';
+import { supabase } from '@/lib/supabase';
 
 export default function BarberProfileScreen() {
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    console.log("button sign out is pressed");
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      router.replace('/auth');
+    } catch (error: any) {
+      console.error('Error signing out:', error.message);
+      Alert.alert('Error', 'Failed to sign out. Please try again.');
+    }
+  };
+
   const handleEditProfile = () => {
     console.log('Edit profile pressed');
   };
@@ -34,10 +51,10 @@ export default function BarberProfileScreen() {
               <Camera size={16} color="#FFFFFF" />
             </TouchableOpacity>
           </View>
-          
+
           <Text style={styles.salonName}>{mockBarberProfile.salon_name}</Text>
           <Text style={styles.rating}>⭐ {mockBarberProfile.rating.toFixed(1)} (24 reviews)</Text>
-          
+
           <TouchableOpacity style={styles.editButton} onPress={handleEditProfile}>
             <Edit size={16} color="#3B82F6" />
             <Text style={styles.editButtonText}>Edit Profile</Text>
@@ -47,7 +64,7 @@ export default function BarberProfileScreen() {
         {/* Contact Information */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Contact Information</Text>
-          
+
           <View style={styles.infoItem}>
             <Phone size={20} color="#6B7280" />
             <Text style={styles.infoText}>{mockBarberProfile.phone}</Text>
@@ -73,7 +90,7 @@ export default function BarberProfileScreen() {
               <Text style={styles.editLink}>Edit</Text>
             </TouchableOpacity>
           </View>
-          
+
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.portfolioScroll}>
             <View style={styles.portfolioItem}>
               <Image
@@ -105,7 +122,7 @@ export default function BarberProfileScreen() {
         {/* Settings */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Settings</Text>
-          
+
           <TouchableOpacity style={styles.settingItem}>
             <Settings size={20} color="#6B7280" />
             <Text style={styles.settingText}>Account Settings</Text>
@@ -116,6 +133,11 @@ export default function BarberProfileScreen() {
             <User size={20} color="#6B7280" />
             <Text style={styles.settingText}>Business Hours</Text>
             <Text style={styles.chevron}>›</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.signOutButton} onPress={handleSignOut}>
+            <LogOut size={20} color="#EF4444" />
+            <Text style={styles.signOutText}>Sign Out</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -274,5 +296,22 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: '#D1D5DB',
     fontWeight: 'bold',
+  },
+  signOutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+    marginTop: 20,
+    paddingVertical: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#FEE2E2',
+  },
+  signOutText: {
+    fontSize: 16,
+    fontFamily: 'Inter-SemiBold',
+    color: '#EF4444',
+    marginLeft: 8,
   },
 });

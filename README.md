@@ -4,11 +4,21 @@ A modern, responsive UI template for a barber appointment booking application, b
 
 ## 🚀 Features
 
-- **Role-based UI**: Distinct views for Customers and Barbers.
-- **Appointment Management**: View pending, confirmed, and completed appointments.
+- **Authentication**: Secure Sign Up, Login, and Sign Out using Supabase Auth.
+- **Role Management**: Seamless role selection (Customer/Barber) with database persistence.
+- **Appointment CRUD**: Full Create, Read, Update, Delete functionality for appointments.
 - **Responsive Design**: Works on Web, iOS, and Android.
 - **Modern Styling**: Clean interface using `lucide-react-native` icons and custom fonts.
 - **Architecture**: Structured using a robust 3-layer architecture (Presentation, Business Logic, Data Access).
+
+## ⚙️ Configuration
+
+Create a `.env` file in the root directory with your Supabase credentials:
+
+```env
+EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
 ## 🏗 Project Structure
 

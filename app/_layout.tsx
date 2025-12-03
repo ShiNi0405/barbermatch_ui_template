@@ -9,6 +9,8 @@ SplashScreen.preventAutoHideAsync();
 
 const queryClient = new QueryClient();
 
+import { AuthProvider } from '../context/AuthContext';
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     'Inter-Regular': Inter_400Regular,
@@ -27,18 +29,20 @@ export default function RootLayout() {
   }
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="auth" />
-        <Stack.Screen name="role-selection" />
-        <Stack.Screen name="(customer)" />
-        <Stack.Screen name="(barber)" />
-        <Stack.Screen name="ai/index" />
-        <Stack.Screen name="profile/[barberId]" />
-        <Stack.Screen name="booking/index" />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </QueryClientProvider>
+    <AuthProvider>
+      <QueryClientProvider client={queryClient}>
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="auth" />
+          <Stack.Screen name="role-selection" />
+          <Stack.Screen name="(customer)" />
+          <Stack.Screen name="(barber)" />
+          <Stack.Screen name="ai/index" />
+          <Stack.Screen name="profile/[barberId]" />
+          <Stack.Screen name="booking/index" />
+          <Stack.Screen name="+not-found" />
+        </Stack>
+        <StatusBar style="auto" />
+      </QueryClientProvider>
+    </AuthProvider>
   );
 }
